@@ -40,11 +40,11 @@ add_website_css("#drafter-body-- h1", """
 add_website_css("#drafter-body-- h2", """
     color: #111827;
     font-family: """ + SANS + """;
-    font-weight: 600;
-    font-size: 1.15rem;
-    letter-spacing: -0.01em;
-    margin-top: 40px;
-    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    margin-top: 32px;
+    margin-bottom: 16px;
 """)
 add_website_css("#drafter-body-- p, #drafter-body-- li", """
     color: #4b5563;
@@ -405,7 +405,7 @@ def conversion_page_content(state: State) -> list:
     Returns:
         A list of Drafter page components for the converter page.
 """
-    content = [Header("Number Systems Lab"), "Converter"]
+    content = [Header("Number Systems Lab"), Header("Converter", 2)]
     content.extend(nav_buttons())
     content.extend([
         Header("Input", 2),
@@ -578,7 +578,7 @@ def history(state: State) -> Page:
     Returns:
         The Drafter history page.
 """
-    content = [Header("Number Systems Lab"), "History"]
+    content = [Header("Number Systems Lab"), Header("History", 2)]
     content.extend(nav_buttons())
     content.extend([
         Button("Clear History", "clear_history"),
@@ -625,7 +625,7 @@ def learn(state: State) -> Page:
     Returns:
         The Drafter learning page with organized explanations and examples.
     """
-    content = [Header("Number Systems Lab"), "Learn"]
+    content = [Header("Number Systems Lab"), Header("Learn", 2)]
     content.extend(nav_buttons())
     content.extend([
         Header("Number Systems Made Simple", 2),
@@ -695,7 +695,7 @@ def practice(state: State) -> Page:
     Returns:
         The Drafter practice page with the question, hint, and answer field.
     """
-    content = [Header("Number Systems Lab"), "Practice"]
+    content = [Header("Number Systems Lab"), Header("Practice", 2)]
     content.extend(nav_buttons())
     content.extend([
         Header("Practice: Decimal → Binary", 2),
