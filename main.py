@@ -99,7 +99,18 @@ add_website_css("#drafter-body-- ul", """
     background-color: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: 12px;
-    padding: 14px 24px;
+    padding: 18px 28px;
+    margin: 14px 0 24px 0;
+""")
+add_website_css("#drafter-body-- li", """
+    margin-bottom: 10px;
+""")
+add_website_css("#drafter-body-- strong", """
+    color: #111827;
+""")
+add_website_css("#drafter-body-- label", """
+    color: #111827;
+    font-weight: 600;
 """)
 
 
@@ -398,12 +409,13 @@ def conversion_page_content(state: State) -> list:
     content.extend(nav_buttons())
     content.extend([
         Header("Input", 2),
-        "Enter a value, select its radix, and run the conversion.",
+        "Enter a number, choose the number system it is written in, and convert it.",
         "\n",
         "VALUE",
         TextBox("number_text", state.current_input),
         "\n",
-        "RADIX",
+        "NUMBER SYSTEM (RADIX)",
+        "Radix means the base of a number system: binary is base 2, decimal is base 10, and hexadecimal is base 16.",
         SelectBox(
             "input_base",
             ["Decimal", "Binary", "Hexadecimal"],
@@ -605,83 +617,104 @@ def clear_history(state: State) -> Page:
 
 @route
 def learn(state: State) -> Page:
-    """Teach the repeated-division and positional methods.
+    """Teach number-system conversions with clear steps and examples.
 
     Args:
         state: The current application state for the learning page.
 
     Returns:
-        The Drafter learning page with explanations and worked examples.
-"""
+        The Drafter learning page with organized explanations and examples.
+    """
     content = [Header("Number Systems Lab"), "Learn"]
     content.extend(nav_buttons())
     content.extend([
-        "Understand the algorithms instead of only getting an answer.",
-        Header("Place Values (Binary)", 2),
+        Header("Number Systems Made Simple", 2),
+        "A number system uses a base, also called a radix, to determine which digits are available.",
+        "Binary is base 2 and uses only 0 and 1.",
+        "Decimal is base 10 and uses digits 0 through 9.",
+        "Hexadecimal is base 16 and uses 0 through 9 plus A through F.",
+        Header("Binary Place Values", 2),
+        "Each position in a binary number is worth a power of 2.",
         PreformattedText(
-            "BIT POSITION :   7    6    5    4    3    2    1    0\n"
-            "WEIGHT (2^n) : 128   64   32   16    8    4    2    1"
+            "POSITION :   7    6    5    4    3    2    1    0\n"
+            "VALUE    : 128   64   32   16    8    4    2    1"
         ),
-        "Each bit is worth a power of two. Add the weights where the bit is 1.",
+        "For example, 11001 means 16 + 8 + 1 = 25.",
         Header("Decimal → Binary", 2),
-        "1. Divide the decimal number by 2.",
-        "2. Record the remainder (0 or 1).",
-        "3. Divide the quotient by 2 again.",
-        "4. Repeat until the quotient is 0.",
-        "5. Read the remainders from bottom to top.",
-        "Worked example: 25",
-        PreformattedText(division_steps(25, 2) + "\n\nread upward: 11001"),
+        "Follow these steps every time:",
+        BulletedList([
+            "Divide the decimal number by 2.",
+            "Write down the remainder, which will be 0 or 1.",
+            "Divide the quotient by 2 again.",
+            "Keep repeating until the quotient becomes 0.",
+            "Read the remainders from bottom to top.",
+        ]),
+        "Worked example: convert 25 to binary.",
+        PreformattedText(division_steps(25, 2)),
+        "Read the remainders upward: 11001.",
         Header("Decimal → Hexadecimal", 2),
-        "1. Divide the decimal number by 16.",
-        "2. Record the remainder.",
-        "3. Use A-F for remainders 10-15.",
-        "4. Repeat until the quotient is 0.",
-        "5. Read the remainders from bottom to top.",
-        "Worked example: 255",
-        PreformattedText(division_steps(255, 16) + "\n\nread upward: FF"),
+        "The process is the same, but divide by 16 instead of 2.",
+        BulletedList([
+            "Divide the decimal number by 16.",
+            "Write down the remainder.",
+            "Use A, B, C, D, E, and F for remainders 10 through 15.",
+            "Repeat until the quotient becomes 0.",
+            "Read the remainders from bottom to top.",
+        ]),
+        "Worked example: convert 255 to hexadecimal.",
+        PreformattedText(division_steps(255, 16)),
+        "Read the remainders upward: FF.",
+        Header("Binary ↔ Hexadecimal", 2),
+        "Four binary digits make one hexadecimal digit. Group the binary digits in groups of four.",
+        PreformattedText(
+            "0000 = 0    0100 = 4    1000 = 8    1100 = C\n"
+            "0001 = 1    0101 = 5    1001 = 9    1101 = D\n"
+            "0010 = 2    0110 = 6    1010 = A    1110 = E\n"
+            "0011 = 3    0111 = 7    1011 = B    1111 = F"
+        ),
         Header("Any Base → Decimal", 2),
-        "Multiply each digit by the base raised to its position, then add.",
+        "Multiply each digit by the base raised to its position, then add the results.",
         PreformattedText(
-            "1011 (base 2)  = " + expansion("1011", 2) + " = " + str(convert_to_decimal("1011", 2)) + "\n"
-            "2F   (base 16) = " + expansion("2F", 16) + " = " + str(convert_to_decimal("2F", 16))
+            "1011 (base 2)  = " + expansion("1011", 2)
+            + " = " + str(convert_to_decimal("1011", 2)) + "\n"
+            "2F   (base 16) = " + expansion("2F", 16)
+            + " = " + str(convert_to_decimal("2F", 16))
         ),
-        Header("Nibble Lookup Table", 2),
-        PreformattedText(
-            "HEX  BIN     HEX  BIN     HEX  BIN     HEX  BIN\n"
-            " 0   0000     4   0100     8   1000     C   1100\n"
-            " 1   0001     5   0101     9   1001     D   1101\n"
-            " 2   0010     6   0110     A   1010     E   1110\n"
-            " 3   0011     7   0111     B   1011     F   1111"
-        ),
-        "Four binary digits map to exactly one hexadecimal digit, so binary",
-        "and hex convert to each other by grouping bits in fours.",
+        "Use the Converter page after this lesson to see these steps for your own numbers.",
     ])
     return Page(state, content)
 
 
 @route
 def practice(state: State) -> Page:
-    """Show the current practice problem.
+    """Show a guided binary-conversion practice problem.
 
     Args:
         state: The current application state containing the practice number.
 
     Returns:
-        The Drafter practice page with the current question and answer field.
-"""
+        The Drafter practice page with the question, hint, and answer field.
+    """
     content = [Header("Number Systems Lab"), "Practice"]
     content.extend(nav_buttons())
     content.extend([
-        Header("Challenge", 2),
-        "Convert this decimal number to binary:",
-        PreformattedText(">>> " + str(state.practice_number)),
-        PreformattedText(
-            "WEIGHT (2^n) : 128   64   32   16    8    4    2    1"
-        ),
-        "ANSWER",
+        Header("Practice: Decimal → Binary", 2),
+        "Try the problem yourself first. Use the steps below if you get stuck.",
+        Header("Your Challenge", 2),
+        PreformattedText("DECIMAL NUMBER\n" + str(state.practice_number)),
+        Header("Helpful Steps", 2),
+        BulletedList([
+            "Divide the number by 2.",
+            "Record the remainder (0 or 1).",
+            "Divide the quotient by 2 again.",
+            "Repeat until the quotient is 0.",
+            "Read your remainders from bottom to top.",
+        ]),
+        "Your binary answer:",
         TextBox("practice_answer"),
         "\n",
         Button("Check Answer", "check_answer"),
+        Button("Review the Lesson", "learn"),
     ])
     return Page(state, content)
 
