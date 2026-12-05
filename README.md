@@ -77,5 +77,10 @@ The tests cover examples such as:
 - Creating a new practice question
 Project Purpose
 The goal of Number Systems Lab is to make number-system conversions easier to understand by combining a working converter with explanations, worked examples, conversion traces, and practice problems.
+
+Here is the link of a video explaining how the website works and the code:
+https://drive.google.com/file/d/1lVDmfmllYuA1h9unkU4_bdWqqQx97ntr/view?usp=sharing
+
+
 Author
 Soumil Ghosh
