@@ -501,7 +501,7 @@ def home(state: State) -> Page:
         "\n",
         Header("Project Information", 2),
         "GitHub repository, project files, and AI conversation records:",
-        Button(
+        Link(
             "Open GitHub Repository / AI Conversation Records",
             "https://github.com/Sizzles173/number-system"
         ),
@@ -858,7 +858,7 @@ assert_has(index(State("", 10, "", 0, [], 25)), Button("Converter", "converter")
 assert_has(home(State("", 10, "", 0, [], 25)), Button("Learn", "learn"))
 assert_has(
     home(State("", 10, "", 0, [], 25)),
-    Button(
+    Link(
         "Open GitHub Repository / AI Conversation Records",
         "https://github.com/Sizzles173/number-system"
     )
