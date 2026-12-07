@@ -498,6 +498,14 @@ def home(state: State) -> Page:
             " 16   hexadecimal   0-9 A-F              0x"
         ),
         "TIP: new to number systems? Start with the Learn page.",
+        Header("Project Information", 2),
+        "This project was developed with AI assistance for coding support, "
+        "debugging, and documentation. The repository includes the AI "
+        "conversation records used during development.",
+        Link(
+            "View GitHub Repository and AI Conversation Records",
+            "https://github.com/Sizzles173/number-system"
+        ),
     ])
     return Page(state, content)
 
@@ -845,6 +853,13 @@ test_new_practice_changes_question()
 # At least one test for each route.
 assert_has(index(State("", 10, "", 0, [], 25)), Button("Converter", "converter"))
 assert_has(home(State("", 10, "", 0, [], 25)), Button("Learn", "learn"))
+assert_has(
+    home(State("", 10, "", 0, [], 25)),
+    Link(
+        "View GitHub Repository and AI Conversation Records",
+        "https://github.com/Sizzles173/number-system"
+    )
+)
 assert_has(converter(State("", 10, "", 0, [], 25)), TextBox("number_text", ""))
 
 assert_state(
@@ -894,7 +909,12 @@ set_site_information(
     ),
     sources="Drafter documentation and course project planning document.",
     planning="Copy of CS1 Final Project 1_ Design.pdf",
-    links=["https://github.com/Sizzles173/number-system"]
+    links=[
+        Link(
+            "GitHub Repository and AI Conversation Records",
+            "https://github.com/Sizzles173/number-system"
+        )
+    ]
 )
 set_website_framed(False)
 
