@@ -498,14 +498,17 @@ def home(state: State) -> Page:
             " 16   hexadecimal   0-9 A-F              0x"
         ),
         "TIP: new to number systems? Start with the Learn page.",
+        "\n",
         Header("Project Information", 2),
-        "This project was developed with AI assistance for coding support, "
-        "debugging, and documentation. The repository includes the AI "
-        "conversation records used during development.",
-        Link(
-            "View GitHub Repository and AI Conversation Records",
+        "GitHub repository, project files, and AI conversation records:",
+        Button(
+            "Open GitHub Repository / AI Conversation Records",
             "https://github.com/Sizzles173/number-system"
         ),
+        "\n",
+        "AI disclosure: AI tools were used for coding support, debugging, "
+        "and documentation. The repository contains the conversation "
+        "records used during development.",
     ])
     return Page(state, content)
 
@@ -853,6 +856,13 @@ test_new_practice_changes_question()
 # At least one test for each route.
 assert_has(index(State("", 10, "", 0, [], 25)), Button("Converter", "converter"))
 assert_has(home(State("", 10, "", 0, [], 25)), Button("Learn", "learn"))
+assert_has(
+    home(State("", 10, "", 0, [], 25)),
+    Button(
+        "Open GitHub Repository / AI Conversation Records",
+        "https://github.com/Sizzles173/number-system"
+    )
+)
 assert_has(
     home(State("", 10, "", 0, [], 25)),
     Link(
