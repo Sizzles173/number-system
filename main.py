@@ -894,7 +894,7 @@ set_site_information(
     ),
     sources="Drafter documentation and course project planning document.",
     planning="Copy of CS1 Final Project 1_ Design.pdf",
-    links=[]
+    links=["https://github.com/Sizzles173/number-system"]
 )
 set_website_framed(False)
 
